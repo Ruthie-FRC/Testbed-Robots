@@ -42,10 +42,7 @@ public final class Constants {
 
   @RequiredArgsConstructor
   public enum Robot {
-    OUTREACH(frc.robot.outReach.RobotContainer.config),
-    TESTBED(frc.robot.testbed.RobotContainer.config),
     CUSTOM_IMPL_1(frc.robot.customImplementation1.RobotContainer.config),
-    CUSTOM_IMPL_2(frc.robot.customImplementation2.RobotContainer.config),
     TESTING_2026(frc.robot.testing2026.RobotContainer.config);
 
     public final RobotConfig config;

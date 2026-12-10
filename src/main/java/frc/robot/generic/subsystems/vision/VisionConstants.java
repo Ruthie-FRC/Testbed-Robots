@@ -11,7 +11,7 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.util.Units;
-import frc.robot.testing2026.FieldConstants;
+import frc.robot.generic.FieldConstants;
 import org.littletonrobotics.junction.Logger;
 
 public class VisionConstants {
