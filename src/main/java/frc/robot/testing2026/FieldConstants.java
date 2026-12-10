@@ -12,26 +12,14 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.Filesystem;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import frc.robot.generic.subsystems.vision.VisionConstants;
 
 /**
  * Contains various field dimensions and useful reference points. All units are in meters and poses
  * have a blue alliance origin.
  */
 public class FieldConstants {
-  public static final AprilTagFieldLayout fieldLayout;
-
-  static {
-    try {
-      fieldLayout =
-          new AprilTagFieldLayout(
-              Filesystem.getDeployDirectory().toPath().resolve("rebuilt-andymark.json"));
-    } catch (IOException e) {
-      throw new UncheckedIOException(e);
-    }
-  }
+  public static final AprilTagFieldLayout fieldLayout = VisionConstants.aprilTagLayout;
 
   public static final double fieldLength = fieldLayout.getFieldLength();
   public static final double fieldWidth = fieldLayout.getFieldWidth();

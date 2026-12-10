@@ -18,10 +18,9 @@ import edu.wpi.first.math.interpolation.InverseInterpolator;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.util.Units;
 import frc.robot.generic.RobotState;
-import frc.robot.generic.util.AllianceFlipUtil;
-import frc.robot.testing2026.FieldConstants;
-import frc.robot.testing2026.FieldConstants.LinesHorizontal;
-import lombok.RequiredArgsConstructor;
+import frc.robot.testing2026.AllianceFlipUtil;
+import frc.robot.testing2026.Goal;
+import frc.robot.testing2026.Testing2026RobotState;
 import org.littletonrobotics.junction.AutoLogOutputManager;
 import org.littletonrobotics.junction.Logger;
 
@@ -37,15 +36,6 @@ public class ShotCalculator {
   }
 
   public static final Transform2d robotToTurret = new Transform2d();
-
-  private static final Translation2d rightTarget =
-      AllianceFlipUtil.apply(new Translation2d(1.5, 1.5));
-
-  private static final Translation2d leftTarget =
-      rightTarget.plus(new Translation2d(0, (LinesHorizontal.center - rightTarget.getX()) * 2));
-
-  private static final Translation2d centerTarget =
-      new Translation2d(rightTarget.getX(), LinesHorizontal.center);
 
   private Rotation2d turretAngle;
   private Rotation2d hoodAngle = Rotation2d.kZero;
@@ -118,7 +108,8 @@ public class ShotCalculator {
                 robotRelativeVelocity.omegaRadiansPerSecond * phaseDelay));
 
     // Calculate distance from turret to target
-    Translation2d target = AllianceFlipUtil.apply(RobotState.getInstance().updateGoal().pose);
+    Translation2d target =
+        AllianceFlipUtil.apply(Testing2026RobotState.getInstance().updateGoal().pose);
     Logger.recordOutput("ShotCalculator/Target", new Pose2d(target, Rotation2d.kZero));
     Pose2d turretPosition = estimatedPose.transformBy(robotToTurret);
     double turretToTargetDistance = target.getDistance(turretPosition.getTranslation());
@@ -177,14 +168,5 @@ public class ShotCalculator {
 
   public void clearCache() {
     latestShot = null;
-  }
-
-  @RequiredArgsConstructor
-  public enum Goal {
-    HUB(FieldConstants.hubCenter),
-    LEFT(leftTarget),
-    RIGHT(rightTarget),
-    CENTER(centerTarget);
-    public final Translation2d pose;
   }
 }

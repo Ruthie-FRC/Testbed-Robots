@@ -78,7 +78,9 @@ public class RobotContainer implements AbstractRobotContainer {
             new Vision(
                 drive::addVisionMeasurement,
                 new VisionIOPhotonVisionSim(
-                    VisionConstants.camera0Name, VisionConstants.robotToCamera0, drive::getPose));
+                    VisionConstants.camera0Name,
+                    VisionConstants.robotToCamera0,
+                    drive::getPose));
       }
       default -> {
         drive =
@@ -125,9 +127,9 @@ public class RobotContainer implements AbstractRobotContainer {
     controller.start().onTrue(shooter.getTurret().updateFromAbsoluteCommand());
     // controller.a().onTrue(ShootCommands.shoot(shooter));
 
-    // controller.x().onTrue(RobotState.getInstance().setGoalCommand(Goal.LEFT));
-    // controller.b().onTrue(RobotState.getInstance().setGoalCommand(Goal.RIGHT));
-    // controller.y().onTrue(RobotState.getInstance().setGoalCommand(Goal.HUB));
+    // controller.x().onTrue(Testing2026RobotState.getInstance().setGoalCommand(Goal.LEFT));
+    // controller.b().onTrue(Testing2026RobotState.getInstance().setGoalCommand(Goal.RIGHT));
+    // controller.y().onTrue(Testing2026RobotState.getInstance().setGoalCommand(Goal.HUB));
     // controller.x().onTrue(shooter.getTurret().gotoPosition(() -> Degree.of(-120)));
     // controller.a().onTrue(shooter.getTurret().gotoPosition(() -> Degree.of(0)));
     // controller.b().onTrue(shooter.getTurret().gotoPosition(() -> Degree.of(120)));
