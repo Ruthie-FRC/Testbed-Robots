@@ -20,7 +20,6 @@ import frc.robot.Constants;
 import frc.robot.generic.util.AbstractRobotContainer;
 import frc.robot.generic.util.PhoenixUtil;
 import frc.robot.generic.util.RobotConfig;
-import frc.robot.outReach.RobotContainer;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
